@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://biobcmkdss4hs"]
+
+[ext_resource type="Shader" uid="uid://cif4ad8jmvfbj" path="res://assets/skypaper.tres" id="1_ei13v"]
+[ext_resource type="PackedScene" uid="uid://cpfrsgo366dw4" path="res://scences/Player.tscn" id="2_poso3"]
+[ext_resource type="PackedScene" uid="uid://55x5i6mstucc" path="res://scences/cube.tscn" id="3_aiua4"]
+[ext_resource type="Shader" uid="uid://b7ca3tpf00j05" path="res://shaders/psx_screen.gdshader" id="4_gp7od"]
+[ext_resource type="PackedScene" uid="uid://djgty0qfd8nl4" path="res://scences/outofbounds.tscn" id="5_ei13v"]
+[ext_resource type="PackedScene" uid="uid://c6bblbmdffbj1" path="res://scences/EnemeyTemplate.tscn" id="6_poso3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4arys"]
+shader = ExtResource("1_ei13v")
+
+[sub_resource type="Sky" id="Sky_r3fl7"]
+sky_material = SubResource("ShaderMaterial_4arys")
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 2
+background_color = Color(0.8217887, 0.82178867, 0.82178867, 1)
+background_energy_multiplier = 0.65
+sky = SubResource("Sky_r3fl7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eqbnn"]
+shader = ExtResource("4_gp7od")
+shader_parameter/screen_amount = 1.0
+shader_parameter/screen_pixel_size = 3.0
+shader_parameter/screen_color_bits = 5
+shader_parameter/screen_dither = 1.0
+shader_parameter/grain = 0.0
+shader_parameter/vignette = 0.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_poso3"]
+vertices = PackedVector3Array(-83.1738, 22.028032, -0.3973999, -83.1738, 22.028032, -6.3974, -85.1738, 22.028032, -6.3974, -85.4238, 22.028032, -0.1473999, -83.1738, 22.028032, 28.3526, -85.1738, 22.028032, 1.8526001, -146.4238, 22.028032, 28.3526, -85.4238, 22.028032, -8.3974, -146.4238, 22.028032, -32.6474, -83.1738, 22.028032, -8.6474, -83.1738, 22.028032, -32.6474, -83.1738, 22.028032, 1.8526001, -73.6738, 22.028032, -8.6474, -73.6738, 22.028032, -32.6474, -71.6738, 22.028032, -6.3974, -73.6738, 22.028032, -6.3974, -73.6738, 22.028032, -0.3973999, -71.4238, 22.028032, -0.1473999, -71.6738, 22.028032, 1.8526001, -73.6738, 22.028032, 28.3526, 4.5762024, 38.77803, 28.3526, -37.10122, 38.52803, 12.723568, -66.52057, 22.028032, 1.6913109, -66.10122, 22.278032, 28.3526, -43.383476, 35.02803, 28.3526, -35.810898, 38.77803, 28.3526, -38.939423, 37.52803, 25.365913, -71.4238, 22.028032, -8.3974, 4.5762024, 38.77803, -32.6474, -37.10122, 38.52803, -19.349012, -66.52057, 22.028032, -9.961916, -35.810898, 38.77803, -32.6474, -43.383476, 35.02803, -32.6474, -66.10122, 22.278032, -32.6474, -37.44352, 38.27803, -31.669697, -73.6738, 22.028032, 1.8526001)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 3), PackedInt32Array(3, 4, 6), PackedInt32Array(2, 3, 7), PackedInt32Array(7, 3, 8), PackedInt32Array(8, 3, 6), PackedInt32Array(9, 7, 10), PackedInt32Array(10, 7, 8), PackedInt32Array(5, 11, 4), PackedInt32Array(10, 13, 9), PackedInt32Array(9, 13, 12), PackedInt32Array(15, 14, 16), PackedInt32Array(16, 14, 17), PackedInt32Array(25, 21, 20), PackedInt32Array(21, 24, 22), PackedInt32Array(22, 18, 17), PackedInt32Array(18, 23, 19), PackedInt32Array(23, 22, 24), PackedInt32Array(24, 26, 25), PackedInt32Array(25, 26, 21), PackedInt32Array(21, 26, 24), PackedInt32Array(22, 23, 18), PackedInt32Array(27, 30, 14), PackedInt32Array(14, 30, 17), PackedInt32Array(17, 30, 22), PackedInt32Array(22, 30, 29), PackedInt32Array(22, 29, 21), PackedInt32Array(21, 29, 28), PackedInt32Array(21, 28, 20), PackedInt32Array(29, 31, 28), PackedInt32Array(31, 34, 32), PackedInt32Array(32, 30, 33), PackedInt32Array(33, 30, 13), PackedInt32Array(13, 30, 12), PackedInt32Array(12, 30, 27), PackedInt32Array(30, 32, 29), PackedInt32Array(29, 34, 31), PackedInt32Array(34, 29, 32), PackedInt32Array(19, 35, 18), PackedInt32Array(1, 15, 0), PackedInt32Array(0, 15, 16), PackedInt32Array(11, 35, 4), PackedInt32Array(4, 35, 19)]
+
+[node name="Level" type="Node3D" unique_id=1503825275]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=784734106]
+environment = SubResource("Environment_g4v7s")
+
+[node name="Player" parent="." unique_id=939418247 instance=ExtResource("2_poso3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3304614, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1172661709]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1886244259]
+material = SubResource("ShaderMaterial_eqbnn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Area3D" parent="." unique_id=1749753374 instance=ExtResource("5_ei13v")]
+transform = Transform3D(3918.8594, 0, 0, 0, 1084.3186, 0, 0, 0, 3918.8594, 0, -649.8782, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=190424608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.900892, -38.14598, 2.2059479)
+navigation_mesh = SubResource("NavigationMesh_poso3")
+
+[node name="Node3D" parent="NavigationRegion3D" unique_id=341393245 instance=ExtResource("3_aiua4")]
+transform = Transform3D(41.065228, 0, 0, 0, 1.0029622, 0, 0, 0, 61.882656, -15.568951, 37.9522, -2.20607)
+
+[node name="Node3D2" parent="NavigationRegion3D" unique_id=205397802 instance=ExtResource("3_aiua4")]
+transform = Transform3D(34.84166, -0.40870553, 0, 19.252785, 0.7396324, 0, 0, 0, 61.882656, -53.310272, 28.506224, -2.20607)
+
+[node name="Node3D3" parent="NavigationRegion3D" unique_id=1662662242 instance=ExtResource("3_aiua4")]
+transform = Transform3D(41.065228, 0, 0, 0, 1.0029622, 0, 0, 0, 61.882656, -85.43442, 21.210558, -2.20607)
+
+[node name="Node3D4" parent="NavigationRegion3D" unique_id=1121628394 instance=ExtResource("3_aiua4")]
+transform = Transform3D(12.685, 0, 0, 0, -4.3842523e-08, -32.42, 0, 1.003, -1.4171231e-06, -78.47504, 18.238031, -7.6167717)
+
+[node name="Node3D5" parent="NavigationRegion3D" unique_id=1580147579 instance=ExtResource("3_aiua4")]
+transform = Transform3D(12.685, 0, 0, 0, -4.3842523e-08, -32.42, 0, 1.003, -1.4171231e-06, -78.47504, 18.238031, 0.75681305)
+
+[node name="Node3D6" parent="NavigationRegion3D" unique_id=1637711734 instance=ExtResource("3_aiua4")]
+transform = Transform3D(41.065228, 0, 0, 0, 1.0029622, 0, 0, 0, 61.882656, -126.39118, 21.210558, -2.20607)
+
+[node name="Enemy" parent="." unique_id=1245378709 instance=ExtResource("6_poso3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.403454, -15.431133, 15.8644495)
+player_path = NodePath("../Player")

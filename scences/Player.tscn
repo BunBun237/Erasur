@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cpfrsgo366dw4"]
+
+[ext_resource type="Script" uid="uid://bxms8dusshxji" path="res://scripts/character_body_3d.gd" id="1_iwpo4"]
+[ext_resource type="PackedScene" uid="uid://j23efvskdvyt" path="res://scences/stapler.tscn" id="2_yffir"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+radius = 0.081
+height = 1.492
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+
+[node name="Player" type="CharacterBody3D" unique_id=939418247]
+floor_snap_length = 0.3
+script = ExtResource("1_iwpo4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=165117796]
+visible = false
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1718498967]
+shape = SubResource("CapsuleShape3D_yf5fn")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=70980879]
+
+[node name="stapler2" parent="Node3D" unique_id=1705677962 instance=ExtResource("2_yffir")]
+transform = Transform3D(-0.2, 0, 3.019916e-08, 0, 0.2, 0, -3.019916e-08, 0, -0.2, 0.3858838, 0.1436305, -0.78769183)
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1332801060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6108731, -0.23655349)
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1633599486]

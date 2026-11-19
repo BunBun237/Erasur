@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://55x5i6mstucc"]
+
+[ext_resource type="Texture2D" uid="uid://b4ix182o3ldm2" path="res://assets/crumpled-lined-paper-texture-with-vintage-tones-abstract-background-for-school-stationery-or-craft-projects-minimal-design-with-soft-wrinkles-and-retro-aesthetic-photo.jpg" id="1_wuuhh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = ExtResource("1_wuuhh")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+
+[node name="Node3D" type="Node3D" unique_id=341393245]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=688616170]
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D" unique_id=1252485226]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D" unique_id=1844308039]
+shape = SubResource("BoxShape3D_yf5fn")

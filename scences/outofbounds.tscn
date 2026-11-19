@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://djgty0qfd8nl4"]
+
+[ext_resource type="Script" uid="uid://cniy1xch8yaq6" path="res://scripts/outof_bounds_tp.gd" id="1_lhxfp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31lv1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lhxfp"]
+material = SubResource("StandardMaterial3D_yf5fn")
+
+[node name="Area3D" type="Area3D" unique_id=1749753374]
+script = ExtResource("1_lhxfp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=450211430]
+shape = SubResource("BoxShape3D_31lv1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=1210744952]
+mesh = SubResource("BoxMesh_lhxfp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

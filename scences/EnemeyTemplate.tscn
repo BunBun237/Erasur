@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c6bblbmdffbj1"]
+
+[ext_resource type="Script" uid="uid://crduxlj3j51xi" path="res://scripts/Enemy.gd" id="1_wdkjs"]
+[ext_resource type="Texture2D" uid="uid://ctnyv5ibnanpp" path="res://assets/icon.svg" id="2_i312p"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_poso3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gp7od"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_aiua4"]
+material = SubResource("StandardMaterial3D_gp7od")
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1245378709]
+script = ExtResource("1_wdkjs")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=43914747]
+billboard = 2
+texture = ExtResource("2_i312p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=609647189]
+shape = SubResource("CapsuleShape3D_poso3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=177158248]
+mesh = SubResource("CapsuleMesh_aiua4")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=932597901]

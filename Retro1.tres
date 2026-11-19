@@ -1,0 +1,49 @@
+[gd_resource type="Compositor" format=3 uid="uid://drt1hpkkilrkg"]
+
+[ext_resource type="Script" uid="uid://cjcd56gr47iys" path="res://addons/godot_retro/effects/compositor/vhs_effect.gd" id="1_uxk8f"]
+[ext_resource type="Script" uid="uid://dyr7lt5jptcaq" path="res://addons/godot_retro/effects/compositor/tv_effect.gd" id="2_qr8xk"]
+[ext_resource type="Script" uid="uid://cnc3ahm04gevv" path="res://addons/godot_retro/effects/compositor/sharpness_effect.gd" id="3_3aifs"]
+[ext_resource type="Script" uid="uid://cm8ln7ov15b25" path="res://addons/godot_retro/effects/compositor/color_correction_effect.gd" id="4_siihh"]
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_wc5p8"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("1_uxk8f")
+metadata/_custom_type_script = "uid://cjcd56gr47iys"
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_jsk3o"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("2_qr8xk")
+metadata/_custom_type_script = "uid://dyr7lt5jptcaq"
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_4arys"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("3_3aifs")
+metadata/_custom_type_script = "uid://cnc3ahm04gevv"
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_6iypd"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("4_siihh")
+metadata/_custom_type_script = "uid://cm8ln7ov15b25"
+
+[resource]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_wc5p8"), SubResource("CompositorEffect_jsk3o"), SubResource("CompositorEffect_4arys"), SubResource("CompositorEffect_6iypd")])
